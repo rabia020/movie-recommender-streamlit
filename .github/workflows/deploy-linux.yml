@@ -1,0 +1,25 @@
+name: Deploy to Linux server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update the server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+            cd /home/ubuntu/movie-recommender
+            git pull --ff-only
+            git lfs pull
+            .venv/bin/pip install -r requirements-api.txt
+            sudo systemctl restart movie-api
+            curl --retry 20 --retry-delay 3 --retry-connrefused -f http://127.0.0.1:8000/health
