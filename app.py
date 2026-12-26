@@ -203,12 +203,36 @@ st.markdown(
     }
     div.stButton > button:hover { filter: brightness(1.06); }
 
-    div[data-baseweb="select"] > div, .stTextInput input {
-        background: rgba(255,255,255,0.03) !important;
+    /* ---------- Movie dropdown ---------- */
+    div[data-baseweb="select"] > div {
+        background: #17171f !important;
         border: 1px solid rgba(255,255,255,0.10) !important;
-        border-radius: 12px !important; color: #e8e8ec !important;
+        border-radius: 12px !important;
+        color: #e8e8ec !important;
     }
-    .stTextInput input::placeholder { color: #6b6b76 !important; }
+
+    /* ---------- Filter text field ---------- */
+    div[data-testid="stTextInput"] div[data-baseweb="input"],
+    div[data-testid="stTextInput"] div[data-baseweb="base-input"] {
+        background: #17171f !important;
+        border-radius: 12px !important;
+    }
+    div[data-testid="stTextInput"] div[data-baseweb="input"] {
+        border: 1px solid rgba(255,255,255,0.10) !important;
+    }
+    div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+        border-color: #f0a93a !important;
+    }
+    .stTextInput input {
+        background: transparent !important;
+        color: #e8e8ec !important;
+        -webkit-text-fill-color: #e8e8ec !important;
+        caret-color: #f0a93a !important;
+    }
+    .stTextInput input::placeholder {
+        color: #6b6b76 !important;
+        -webkit-text-fill-color: #6b6b76 !important;
+    }
     label { color: #9a9aa4 !important; font-size: 13px !important; }
     </style>
     """,
