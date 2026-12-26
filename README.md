@@ -1,28 +1,30 @@
 # 🎬 Movie Recommendation System
 
-A content-based movie recommendation system built with Python and Streamlit that recommends the **top 5 similar movies** based on a user's selected movie.
+A **content-based movie recommendation system** built with **Python and Streamlit** that recommends the **Top 5 similar movies** based on a user's selected movie.
 
-The application uses precomputed movie similarity data and integrates with the **TMDB API** to dynamically retrieve movie posters, providing an interactive recommendation experience.
+The application uses precomputed movie similarity data and integrates with the **TMDB API** to dynamically retrieve movie posters, creating an interactive and user-friendly recommendation experience.
 
----
 
 ## 📌 Overview
 
-Recommendation systems are widely used by streaming platforms to help users discover relevant content.
+Recommendation systems are widely used by streaming platforms to help users discover movies relevant to their interests.
 
-This project demonstrates a **content-based recommendation system** that identifies movies similar to a selected movie using precomputed similarity scores. Recommendations are presented through a simple **Streamlit web application**, with posters retrieved dynamically from TMDB.
+This project demonstrates a **content-based recommendation approach** where movies are recommended based on precomputed similarity scores. Users can select a movie from the available collection, and the application returns the **Top 5 most similar movies**, along with their posters retrieved dynamically from TMDB.
+
+The application is deployed using **Streamlit Community Cloud**.
 
 ---
 
 ## ✨ Features
 
-- 🎬 Select a movie from the available movie collection
-- 🤖 Generate the **Top 5 similar movie recommendations**
-- 🧠 Similarity-based recommendation logic
-- 🖼️ Fetch movie posters dynamically using the TMDB API
-- ⚡ Uses compressed similarity data to reduce storage requirements
-- 🌐 Fast, interactive, and user-friendly Streamlit UI
-- 🛡️ Handles API failures and missing posters with fallback images
+* 🎬 Select a movie from the available movie collection
+* 🤖 Generate the **Top 5 similar movie recommendations**
+* 🧠 Content-based similarity recommendation logic
+* 🖼️ Dynamically retrieve movie posters using the **TMDB API**
+* ⚡ Use compressed similarity data to reduce storage requirements
+* 🌐 Interactive and user-friendly Streamlit interface
+* 🛡️ Handle API failures and unavailable posters with fallback images
+* ☁️ Deployed on Streamlit Community Cloud
 
 ---
 
@@ -35,7 +37,7 @@ User selects a movie
         ↓
 Find selected movie in the movie dataset
         ↓
-Retrieve its similarity scores
+Retrieve its precomputed similarity scores
         ↓
 Rank movies based on similarity
         ↓
@@ -52,34 +54,40 @@ Display recommendations in Streamlit
 
 ```text
 movie-recommender-streamlit/
+│
 ├── app.py                        # Streamlit application and recommendation logic
 ├── movie_dict.pkl                # Serialized movie metadata
-├── similarity_compressed.pkl.gz  # Compressed precomputed similarity matrix
+├── similarity_compressed.pkl.gz  # Compressed precomputed similarity data
 ├── requirements.txt              # Python dependencies
 ├── .gitattributes
 └── README.md
 ```
 
+> The `.streamlit/secrets.toml` file is intentionally excluded from the repository because it contains the TMDB API key.
+
 ---
 
 ## 🛠️ Tech Stack
 
-- Python
-- Streamlit
-- Pandas
-- Requests (TMDB API calls)
-- Pickle / Gzip (loading precomputed data)
-- Content-Based Recommendation System
+* **Python**
+* **Streamlit**
+* **Pandas**
+* **Requests**
+* **TMDB REST API**
+* **Pickle**
+* **Gzip**
+* **Content-Based Recommendation**
 
 ---
 
 ## 💡 Key Technical Highlights
 
-- Implemented a **content-based recommendation system** using precomputed movie similarity scores.
-- Developed an interactive **Streamlit UI** for movie selection and recommendations.
-- Integrated the **TMDB REST API** to dynamically retrieve movie posters.
-- Used **Pickle and Gzip** to efficiently store and load precomputed movie data and similarity information.
-- Added **API request timeouts and fallback handling** for unavailable posters and API failures.
+* Implemented a **content-based recommendation system** using precomputed movie similarity scores.
+* Built an interactive **Streamlit web application** for movie selection and recommendations.
+* Integrated the **TMDB REST API** to dynamically retrieve movie posters.
+* Used **Pickle and Gzip compression** to efficiently store and load movie similarity data.
+* Added **API request timeouts and fallback handling** for unavailable posters and API failures.
+* Used **Streamlit Secrets** to securely manage the TMDB API key during deployment.
 
 ---
 
@@ -88,7 +96,7 @@ movie-recommender-streamlit/
 ### Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/movie-recommender-streamlit.git
+git clone https://github.com/rabia020/movie-recommender-streamlit.git
 cd movie-recommender-streamlit
 ```
 
@@ -100,34 +108,89 @@ pip install -r requirements.txt
 
 ### Step 3 — Add Your TMDB API Key
 
-This app calls the TMDB API to fetch movie posters, so you'll need your own API key ([get one free here](https://www.themoviedb.org/settings/api)).
+The application uses the TMDB API to retrieve movie posters, so you need a TMDB API key.
 
-**Do not hardcode your key in `app.py`.** Instead, use Streamlit secrets:
+You can obtain one from:
 
-1. Create a file at `.streamlit/secrets.toml`:
-   ```toml
-   TMDB_API_KEY = "your_api_key_here"
-   ```
-2. Update `app.py` to read it via:
-   ```python
-   API_KEY = st.secrets["TMDB_API_KEY"]
-   ```
-3. Make sure `.streamlit/secrets.toml` is listed in `.gitignore` so it's never committed.
+https://www.themoviedb.org/settings/api
 
-### Step 4 — Run the App
+**Do not hardcode your API key in `app.py`.**
+
+Create the following file:
+
+```text
+.streamlit/secrets.toml
+```
+
+Add:
+
+```toml
+TMDB_API_KEY = "your_api_key_here"
+```
+
+The application reads the key using:
+
+```python
+API_KEY = st.secrets["TMDB_API_KEY"]
+```
+
+Make sure the following is included in `.gitignore`:
+
+```gitignore
+.streamlit/secrets.toml
+```
+
+This prevents your API key from being committed to GitHub.
+
+### Step 4 — Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The app will open automatically in your browser at `http://localhost:8501`.
+The application will be available at:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## ☁️ Streamlit Cloud Deployment
+
+The application is deployed using **Streamlit Community Cloud**.
+
+When deploying your own copy, add the following secret in the Streamlit Cloud app settings:
+
+```toml
+TMDB_API_KEY = "your_api_key_here"
+```
+
+The API key should **not** be uploaded to GitHub.
 
 ---
 
 ## ⚠️ Notes
 
-- Poster fallback images are served via a placeholder image service; if a poster occasionally fails to load, this is expected behavior for missing or unavailable posters.
-- The similarity matrix is stored in gzip-compressed pickle format (`.pkl.gz`) and decompressed in memory at runtime.
+* Movie posters are retrieved dynamically from TMDB.
+* A fallback image is displayed when a poster is unavailable or the API request fails.
+* The similarity data is stored in gzip-compressed pickle format (`.pkl.gz`) and loaded into memory when the application runs.
+* The TMDB API key is managed through Streamlit Secrets rather than being stored in the source code.
 
 ---
 
+## 🔗 Project Links
+
+**GitHub Repository:**
+https://github.com/rabia020/movie-recommender-streamlit
+
+**Live Demo:**
+[Try the Movie Recommendation System Live](https://movie-recommender-app-qu9udexetdakz9ihyjmuaa.streamlit.app/)
+
+---
+
+## 👩‍💻 Author
+
+**Rabia Haq**
+
+BS Computer Science | AI & Data Projects
